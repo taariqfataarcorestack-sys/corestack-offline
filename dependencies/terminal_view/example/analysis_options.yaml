@@ -1,0 +1,9 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+include: package:lints/recommended.yaml
+
+linter:
+  rules:
+    prefer_function_declarations_over_variables: false

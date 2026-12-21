@@ -1,0 +1,57 @@
+// Formulas using the extensions. Each must parse without errors and lay
+// out, and so must every prefix while streaming.
+
+/// mhchem and siunitx (on by default).
+const extensionCorpus = [
+  r'\ce{H2O}',
+  r'\ce{2H2 + O2 -> 2H2O}',
+  r'\ce{SO4^2- + Ba^2+ -> BaSO4 v}',
+  r'\ce{CaCO3 ->[\Delta] CaO + CO2 ^}',
+  r'\ce{N2 + 3H2 <=>[Fe][450\,^\circ C] 2NH3}',
+  r'\ce{A <=>> B} \ce{A <<=> B} \ce{A <-> B} \ce{A <--> B} \ce{A <- B}',
+  r'\ce{CuSO4*5H2O}',
+  r'\ce{CuSO4.5H2O}',
+  r'\ce{^{227}_{90}Th -> ^{223}_{88}Ra + ^{4}_{2}He}',
+  r'\ce{^227_90Th}',
+  r'\ce{[Cu(NH3)4]^2+}',
+  r'\ce{Fe^{II}Cl2} \ce{Fe^{3+}} \ce{Fe^3+}',
+  r'\ce{CH3-CH2-OH} \ce{CH2=CH2} \ce{HC#CH}',
+  r'\ce{H+ + OH- -> H2O}',
+  r'\ce{NaCl(s) -> Na+(aq) + Cl-(aq)}',
+  r'\ce{1/2 O2} \ce{0.5 H2}',
+  r'\ce{$n$ H2O} \ce{\alpha-particle}',
+  r'\ce{{Gluconic acid} + H2O}',
+  r'\ce{Zn + 2e- -> Zn^2-}',
+  r'\ce{KMnO4 ->[H2SO4] products}',
+  r'\pu{123 kJ/mol} \pu{1.2e3 m/s} \pu{25 °C} \pu{3.0*10^8 m s^-1}',
+  r'\num{12345} \num{1234.5678} \num{-3.1e-4} \num{1.23(4)} \num{3 +- 0.2}',
+  r'\si{\kilo\gram\metre\per\square\second}',
+  r'\si{\micro\ohm} \si{\giga\hertz} \si{\per\cubic\centi\metre}',
+  r'\si{\metre\tothe{4}} \si{\raiseto{4}\metre}',
+  r'\si{km/s} \si{kg.m/s^2} \unit{\newton\metre}',
+  r'\SI{9.81}{\metre\per\second\squared}',
+  r'\SI[per-mode=symbol]{3}{\metre\per\second}',
+  r'\SI[per-mode=fraction]{3}{\joule\per\mole\per\kelvin}',
+  r'\SI{1}[\$]{\per\hour}',
+  r'\qty{25}{\degreeCelsius} \SI{45}{\degree} \SI{50}{\percent}',
+  r'\ang{12;30;15} \ang{;;5}',
+  r'\numrange{1}{10} \SIrange{1}{10}{\kilo\metre} \qtyrange{2}{4}{\second}',
+  r'\numlist{1;2;3} \SIlist{1;2}{\metre}',
+];
+
+/// physics (`LatexExtension.physics`).
+const physicsCorpus = [
+  r'\abs{x} \abs*{x} \absolutevalue{\frac12} \norm{\vb{v}} \norm*{v}',
+  r'\qty(\frac{a}{b}) \qty[x] \qty{y} \qty|z| \qty*(x)',
+  r'\pqty{a} \bqty{b} \Bqty{c} \vqty{d}',
+  r'\eval{x^2}_0^1 \eval(x)|_0^1 \order{h^2}',
+  r'\comm{A}{B} \acomm{A}{B} \pb{f}{g}',
+  r'\ket{\psi} \bra{\phi} \braket{a}{b} \braket{a} \ket*{\psi}',
+  r'\ip{a}{b} \op{a}{b} \expval{A} \expval{A}{\psi} \mel{n}{H}{m}',
+  r'\dv{f}{x} \dv[2]{f}{x} \dv{x} \dv*{f}{x} \dv{x}(f)',
+  r'\pdv{f}{x} \pdv{f}{x}{y} \pdv[3]{f}{x} \fdv{F}{\phi}',
+  r'\dd{x} \dd[3]{x} \dd x \var{S}',
+  r'\vb{F} \vb*{\sigma} \va{a} \vu{r} \vu*{\theta}',
+  r'\grad f \div \vb{E} \curl \vb{B} \laplacian \phi \vb{a} \vdot \vb{b} \vb{a} \cross \vb{b}',
+  r'\Tr\rho \tr A \rank M \erf(x) \Res f \Re z \Im z \pv \PV',
+];

@@ -1,0 +1,373 @@
+# Coverage corpus: one formula per line, written for val_latex. Every
+# line must parse without error diagnostics, and so must every prefix of
+# every line (streaming). The symbol sections list every symbol command
+# the tests cover, grouped by TeX atom class and sorted by name.
+# Lines starting with # are comments.
+
+# --- Scripts and primes
+f' g'' h^{\prime} x_i^2 y^{n+1}_{k-1} {}_a^b X
+e^{-t^2/2} 2^{2^{2^n}} a_{i_{j_k}}
+
+# --- Fractions and binomials
+\frac{p}{q} \tfrac{1}{3} \dfrac{dy}{dx} {u \over v} {s \above{1pt} t}
+\genfrac [ ) {0.5pt}{0}{m}{m-1} \cfrac{2}{3 + \cfrac{4}{5}} \cfrac[r]{7}{y}
+\binom{m}{2} \dbinom{r}{s} \tbinom{p}{q} {m \choose 3} {p \brace q} {r \brack s}
+{top \atop bottom} \frac34 \frac p q \sqrt5
+
+# --- Roots
+\sqrt{y+1} \sqrt[4]{z} \sqrt[m]{2-u} \root 5 \of {t}
+
+# --- Accents and over/under marks
+\acute{e} \bar{z} \breve{u} \check{c} \dot{x} \ddot{y} \dddot{q} \ddddot{r} \grave{o}
+\hat{p} \widehat{xyz} \tilde{n} \widetilde{uvw} \utilde{PQ} \vec{v} \mathring{A}
+\widecheck{rs} \overline{z+w} \underline{k} \underbar{Y}
+\overleftarrow{PQ} \underleftarrow{PQ} \overleftharpoon{pq} \overrightharpoon{pq}
+\overleftrightarrow{PQ} \underleftrightarrow{PQ} \Overrightarrow{PQ}
+\overrightarrow{PQ} \underrightarrow{PQ} \overgroup{UV} \undergroup{UV}
+\overlinesegment{UV} \underlinesegment{UV} \overbrace{UV} \underbrace{UV}
+\overbrace{1+2+\dots+n}^{n\ \text{terms}} \underbrace{x \cdots x}_{k\ \text{times}}
+\text{caf\'{e} \~{n} \.{z} \H{o} \`{e} \={o} \"{u} \v{s} \^{i} \u{g} \r{u}}
+
+# --- Delimiters
+\left[ \Huge{XY} \right] \left\{ z_{\smash{1}} \right\}
+\left\lvert w \middle\| u \right\rvert \left. \frac{d}{dt} \right|_{t=1}
+\Big[ \bigg\{ \Bigg| \bigl\langle \Bigl( \biggr) \Biggm\| \bigm/
+\bigl\lfloor t \bigr\rfloor \Bigl\lceil s \Bigr\rceil
+( ) [ ] \{ \} | \lparen \rparen \lbrack \rbrack \lceil \rceil \lfloor \rfloor
+\lvert \rvert \lVert \rVert \| \Vert \backslash \llcorner \lrcorner \ulcorner \urcorner
+\uparrow \Updownarrow \langle \rangle
+
+# --- Matrices and arrays
+\begin{matrix} 1 & 0 \\ 0 & 1 \end{matrix} \begin{pmatrix} p & q \\ r & s \end{pmatrix}
+\begin{bmatrix} u_1 \\ u_2 \end{bmatrix} \begin{Bmatrix} x & y \end{Bmatrix}
+\begin{vmatrix} 2 & 1 \\ 1 & 2 \end{vmatrix} \begin{Vmatrix} t \end{Vmatrix}
+\begin{smallmatrix} 1 & 2 \\ 3 & 4 \end{smallmatrix}
+\begin{pmatrix*}[l] 10 & -2 \\ 3 & 40 \end{pmatrix*} \begin{bmatrix*}[r] x & yy \\ zzz & w \end{bmatrix*}
+\begin{array}{lr} \text{left} & \text{right} \\ 1 & 2 \end{array}
+\def\arraystretch{1.3} \begin{array}{r:l} p & q \\ \hline r & s \\ \hdashline t & u \end{array}
+\begin{array}{||l|r||} \hline 1 & 2 \\ \hline \end{array}
+\begin{array}{@{}c@{\;}c@{}} u & v \end{array} \begin{array}{*{4}{r}} 4 & 3 & 2 & 1 \end{array}
+\begin{array}{ccc} \multicolumn{3}{l}{\text{wide}} \\ 1 & 2 & 3 \end{array}
+\begin{array}{rr} \cline{2-2} 5 & 6 \\ \cline{1-1} \end{array}
+\begin{darray}{rl} u & v \\ w & z \end{darray}
+\begin{matrix} p \\[0.5em] q \end{matrix}
+\prod_{\begin{subarray}{c} 1\le i\le m\\ i\neq k \end{subarray}} x_i
+\begin{CD} X @>f>> Y \\ @VgVV @AAhA \\ Z @= W \end{CD}
+
+# --- Cases
+|t| = \begin{cases} t & \text{for } t\ge 0 \\ -t & \text{otherwise} \end{cases}
+\begin{rcases} u &\text{when } p \\ v &\text{when } q \end{rcases} \Longrightarrow w
+\begin{dcases} \frac{1}{2} & m \\ n & \frac{3}{4} \end{dcases}
+\begin{drcases} p & q \\ r & s \end{drcases}
+
+# --- Equations and alignment
+\begin{equation} E = mc^2 \end{equation} \begin{equation*} F = ma \end{equation*}
+\begin{align} u &= v + w \\ x - y &= z \end{align}
+\begin{align*} p &\le q \\ r &\ge s \end{align*}
+\begin{aligned} f(t) &= t^2 + 1 \\ g(t) &= 3t \end{aligned}
+\begin{alignat}{2} 4&u + &7&v = 1 \\ 2&u - &5&v = 6 \end{alignat}
+\begin{alignedat}{2} 4&u + &7&v = 1 \\ 2&u - &5&v = 6 \end{alignedat}
+\begin{gather} p = q \\ r = s + t \end{gather} \begin{gather*} m = 1 \\ n = 2 \end{gather*}
+\begin{gathered} u = 1 \\ v = u + 1 \end{gathered}
+\begin{equation} \begin{split} (a+b)^2 &= a^2 + 2ab + b^2 \\ &\ge 4ab \end{split} \end{equation}
+\begin{multline} p + q + r \\ + s + t + u \end{multline}
+\begin{eqnarray} u &\le& v \\ w &=& z \end{eqnarray}
+\begin{aligned} p &= q \tag{3} \\ r &= s \notag \end{aligned}
+\begin{align} m &= n \label{eq:mn} \\ s &= t \nonumber \end{align}
+\tag{A} p+q=r \quad
+\tag*{B} s-t=u
+
+# --- Enclosures and annotations
+\cancel{y} \bcancel{z} \xcancel{XYZ} \sout{text} \not < \boxed{E = mc^2}
+\cancelto{\infty}{n} \angl{m} \phase{45^\circ} \enclose{box}{z}
+
+# --- Line breaking
+p+q \\ r+s
+p+q \newline r+s
+u \allowbreak v \nobreak w \penalty 50 x \linebreak y
+
+# --- Stacking and positioning
+\stackrel{\text{def}}{=} \overset{?}{=} \underset{n}{\to}
+x_{\raisebox{0.3em}{$y$}}
+\prod_{\substack{1\le i\le m\\ 1\le j\le n}} a_{ij}
+\sideset{^a_b}{^c_d}\prod
+\prescript{14}{6}{C}
+\vcenter{\hbox{B}}
+
+# --- Overlaps, phantoms and spacing
+{<}\mathllap{\setminus} \left[y^{\smash{3}}\right] \mathrlap{\setminus}{<} \sqrt{\smash[t]{x}}
+\llap{u} \rlap{v} \clap{w} \mathclap{\prod}
+p\,q \; p\:q \; p\>q \; p\;q \; p\!q \; p\ q \; p~q \; p\quad q \; p\qquad q
+u\enspace v \thinspace u\medspace v u\thickspace v \negthinspace \negmedspace \negthickspace
+u\hspace{2em}v \hspace*{2em} u\kern{2em}v \kern 2em u\mkern9mu v \mskip{9mu} u\hskip 2em v
+\rule{2em}{0.3em} \rule[0.1em]{1em}{2pt}
+\kern2pt \kern2mm \kern2cm \kern2in \kern2bp \kern2pc \kern2dd \kern2cc
+\kern2nd \kern2nc \kern2sp \kern2px \kern2em \kern2ex \mkern2mu
+
+# --- Sets and braket
+\Set{n | n>\frac 3 4} \set{m|m<9}
+\bra{u} \ket{v} \braket{u|v} \Bra{u} \Ket{v}
+
+# --- Macros
+\def\sq{y^2} \sq - \sq
+\gdef\pw#1#2{#1_#2} \pw{z}{4}
+\edef\p{u} \p
+\xdef\q{v} \q
+\let\w\beta \w
+\global\def\r{t} \r
+\newcommand{\cube}[1]{#1^3} \cube{u}
+\renewcommand{\vec}[1]{\mathbf{#1}} \vec{v}
+\providecommand{\fn}{g} \fn
+\newcommand{\sm}[2][0]{#1-#2} \sm{y} \sm[x]{y}
+\DeclareMathOperator{\rank}{rank} \rank A
+\DeclareMathOperator*{\essinf}{ess\,inf} \essinf_t g
+\def\pair#1,{\langle #1\rangle} \pair u,
+\futurelet\x\relax y
+\long\def\twice#1{#1#1} \twice{u} \global\long\def\thrice#1{#1#1#1} \thrice{v}
+\bgroup u+v \egroup^2 \message{log} \errmessage{log} \show\twice w
+p,\	q \quad p,\ q
+\expandafter\frac\expandafter{\gamma}{\delta}
+\noexpand\gamma y
+\char"2665 \char66 \char'102
+
+# --- Big operators
+\sum_{k=1}^{m} \prod_{j} \int_{0}^{\pi} \sin t\,dt \iint_D \oint_C \int\limits_0^2 \prod\nolimits_j \prod\displaylimits_j
+
+# --- Operator names
+\operatorname{tr} \operatorname*{opt} \operatornamewithlimits{supp}
+\lim_{t\to 0} \frac{\sin t}{t} \min_{j} y_j
+u \bmod m \quad u \pmod m \quad u \mod m \quad u \pod m
+
+# --- Extensible arrows
+\xleftarrow{f} \xrightarrow[g]{h} \xLeftarrow{f} \xRightarrow{f}
+\xleftrightarrow{f} \xLeftrightarrow{f} \xhookleftarrow{f}
+\xhookrightarrow{f} \xtwoheadleftarrow{f} \xtwoheadrightarrow{f}
+\xleftharpoonup{f} \xrightharpoonup{f} \xleftharpoondown{f}
+\xrightharpoondown{f} \xleftrightharpoons{f} \xrightleftharpoons{f}
+\xtofrom{f} \xmapsto{f} \xlongequal{f}
+
+# --- Colour
+\color{teal} G=mg
+\textcolor{purple}{G=mg} \textcolor{#8A2BE2}{G=mg} \textcolor{#f80}{y}
+\colorbox{yellow}{$G=mg$} \fcolorbox{blue}{yellow}{$G=mg$}
+\color[rgb]{0.1,0.5,0.9} u \textcolor[RGB]{200,100,0}{v} \textcolor[HTML]{00AA00}{w}
+\textcolor[gray]{0.3}{p} \textcolor[cmyk]{1,0,0,0}{q}
+
+# --- Fonts and styles
+\mathrm{Xy9} \mathbf{Xy9} \mathit{Xy9} \mathnormal{Xy9} \textbf{Xy9} \textit{Xy9}
+\textrm{Xy9} \bf Xy9 \it Xy9 \rm Xy9 \bold{Xy9} \textup{Xy9} \textnormal{Xy9}
+\boldsymbol{Xy9} \bm{Xy9} \pmb{\nu} \mathsf{Xy9} \textsf{Xy9} \sf Xy9
+\mathtt{Xy9} \texttt{Xy9} \tt Xy9 \mathcal{XY} \mathscr{XY} \mathfrak{Xy9}
+\frak{Xy9} \mathbb{XY} \Bbb{XY} \text{Xy9} \emph{Xy9} \textsc{Xy9} \textmd{Xy9}
+{\bfseries u \itshape v} \text{\rmfamily p \sffamily q \ttfamily r \mdseries s \upshape t \scshape u \normalfont v}
+
+# --- Sizes and math styles
+\tiny XY \scriptsize XY \footnotesize XY \small XY \normalsize XY
+\large XY \Large XY \LARGE XY \huge XY \Huge XY
+\textstyle\prod_{j=1}^m \displaystyle\prod_{j=1}^m \scriptstyle y \scriptscriptstyle y
+\mathchoice{1}{2}{3}{4}
+\mathord{-} \mathbin{\&} \mathrel{\&} \mathopen{(} \mathclose{)} \mathpunct{;}
+\mathinner{y} \mathop{\diamond}_u^v
+
+# --- Text
+\text{when } t<1 \text{ and } s \text{ or } r
+\text{with $t^3$ math} \text{and \(z_2\) here}
+\text{u~v} \text{\verb|y|} \verb|\sqrt{2}| \verb*|u v|
+\mbox{one} \hbox{two} \fbox{three} \textcircled{z}
+\text{سلام} \text{עולם} \text{गणित} \text{অঙ্ক} \text{数学} \text{🎉🙂}
+
+# --- Unicode input
+δ ε ζ ∏ ∮ ⊆ ⊇ ≈ ≡ ∅ ∧ ∨ ¬ ∘ ⊕ ⊗ ← ↑ ↓ ⇐ ∝ ∠ ⊥ ∥ ∴ ∵
+u³ − v³ \quad b₀ + b₃
+\text{ö è î ß ø}
+
+# --- Arabic mathematics
+ب × ج = د \quad ٢ + ٥ = ٧ \quad ١٫٥ \quad \text{جتا} ص
+
+# --- HTML (untrusted by default: renders content, warns)
+\href{https://example.org/}{link} \url{https://example.org/}
+\htmlClass{note}{y} \htmlId{eqn}{y} \htmlStyle{color: blue;}{y} \htmlData{key=v}{y}
+
+# --- MediaWiki (texvc) names
+\plusmn \Dagger \lrarr \lrArr \Lrarr
+
+# --- Logos
+\LaTeX \TeX \KaTeX
+
+# --- Formulas
+\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S}
+\sigma = \sqrt{\frac{1}{N} \sum_{i=1}^N (x_i - \mu)^2}
+\det \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} = 1
+\Gamma(z) = \int_0^\infty t^{z-1} e^{-t}\, dt
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p} \left( 1 - p^{-s} \right)^{-1}
+\left\| \sum_{i} c_i v_i \right\|^2 \le \left( \sum_i |c_i|^2 \right) \left( \sum_i \|v_i\|^2 \right)
+\Pr(X = k) = \binom{n}{k} \frac{\lambda^k}{n^k} \left(1 - \frac{\lambda}{n}\right)^{n-k}
+\frac{\partial u}{\partial t} = \alpha \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right)
+\sin^2\varphi + \cos^2\varphi = 1 \qquad \tan\varphi = \frac{\sin\varphi}{\cos\varphi}
+\sum_{k=0}^{n} \binom{n}{k} x^k y^{n-k} = (x+y)^n
+
+# --- More operator names and dots
+\argmax_x \argmin_x \plim \injlim \projlim \varinjlim \varprojlim \varliminf \varlimsup
+\dotsb \dotsc \dotsi \dotsm \dotso \iff \implies \impliedby
+\big/ \Biggl( \biggm\vert
+
+# --- Phantoms and struts
+\phantom{xy} u \hphantom{wide} v \vphantom{\int} w \mathstrut z \space \nobreakspace
+
+# --- Plain characters
++ - = < > : ; , . ! ? / * | ` " @
+
+# --- Symbols: letters and ordinary symbols
+\# \$ \% \Alpha \And \Bbbk \Beta \Box \Chi \Complex \Delta \Diamond \Epsilon
+\Eta \Finv \Game \Im \Iota \Kappa \Lambda \Mu \N \Nu \Omega \Omicron \P \Phi
+\Pi \Psi \R \Re \Reals \Rho \S \Sigma \Tau \Theta \Upsilon \Xi \Z \Zeta \_
+\alef \alefsym \aleph \angle \backprime \beth \bigstar \blacklozenge
+\blacksquare \blacktriangle \blacktriangledown \bot \checkmark \chi \circledR
+\circledS \clubs \clubsuit \cnums \complement \copyright \dag \daleth \ddag
+\degree \diagdown \diagup \diamonds \diamondsuit \digamma \ell \empty
+\emptyset \epsilon \eta \eth \euro \exist \exists \flat \forall \gimel \hbar
+\hearts \heartsuit \hslash \image \imath \iota \jmath \kappa \lnot \lozenge
+\maltese \mathsterling \measuredangle \mho \minuso \natnums \natural \neg
+\nexists \omega \omicron \phi \pounds \psi \real \reals \rho \sect \sharp
+\spades \spadesuit \sphericalangle \square \surd \tau \thetasym \top \triangle
+\triangledown \upsilon \varDelta \varGamma \varLambda \varOmega \varPhi \varPi
+\varPsi \varSigma \varTheta \varUpsilon \varXi \varepsilon \varkappa
+\varnothing \varpi \varrho \varsigma \vartheta \vdots \vert \weierp \wp \xi
+\yen
+
+# --- Symbols: binary operators
+\Cap \Cup \amalg \ast \barwedge \bigcirc \bigtriangledown \bigtriangleup
+\boxdot \boxminus \boxplus \boxtimes \bullet \cap \centerdot \circledast
+\circledcirc \circleddash \cup \curlyvee \curlywedge \dagger \ddagger \div
+\divideontimes \dotplus \doublebarwedge \gtrdot \intercal \land
+\leftthreetimes \lessdot \lhd \lor \ltimes \mp \odot \ominus \oplus \oslash
+\otimes \pm \rhd \rightthreetimes \rtimes \sdot \smallsetminus \sqcap \sqcup
+\star \triangleleft \triangleright \unlhd \unrhd \vee \veebar \wedge \wr
+
+# --- Symbols: relations
+\Bumpeq \Colonapprox \Coloneq \Coloneqq \Colonsim \Doteq \Eqcolon \Eqqcolon
+\Join \Subset \Supset \Vdash \Vvdash \approx \approxcolon \approxcoloncolon
+\approxeq \asymp \backepsilon \backsim \backsimeq \because \between
+\blacktriangleleft \blacktriangleright \bowtie \bumpeq \circeq \colonapprox
+\coloncolonapprox \coloneq \coloneqq \colonsim \cong \curlyeqprec \curlyeqsucc
+\dashv \dblcolon \doteq \doteqdot \eqcirc \eqcolon \eqqcolon \eqsim
+\eqslantgtr \eqslantless \equalscolon \equalscoloncolon \equiv \fallingdotseq
+\frown \geq \geqq \geqslant \gg \ggg \gggtr \gnapprox \gneq \gneqq \gnsim \gt
+\gtrapprox \gtreqless \gtreqqless \gtrless \gtrsim \gvertneqq \imageof \in
+\isin \leq \leqq \leqslant \lessapprox \lesseqgtr \lesseqqgtr \lessgtr
+\lesssim \ll \lll \llless \lnapprox \lneq \lneqq \lnsim \lt \lvertneqq \mid
+\minuscolon \minuscoloncolon \models \multimap \nVDash \nVdash \ncong \ne
+\ngeq \ngeqq \ngeqslant \ngtr \ni \nleq \nleqq \nleqslant \nless \nmid \notin
+\notni \nparallel \nprec \npreceq \nshortmid \nshortparallel \nsim \nsubseteq
+\nsubseteqq \nsucc \nsucceq \nsupseteq \nsupseteqq \ntriangleleft
+\ntrianglelefteq \ntriangleright \ntrianglerighteq \nvDash \nvdash \origof
+\owns \parallel \perp \pitchfork \prec \precapprox \preccurlyeq \preceq
+\precnapprox \precneqq \precnsim \precsim \propto \risingdotseq \shortmid
+\shortparallel \sim \simcolon \simcoloncolon \simeq \smallfrown \smallsmile
+\smile \sqsubset \sqsubseteq \sqsupset \sqsupseteq \subset \subseteq
+\subseteqq \subsetneq \subsetneqq \succ \succapprox \succcurlyeq \succeq
+\succnapprox \succneqq \succnsim \succsim \supset \supseteq \supseteqq
+\supsetneq \supsetneqq \therefore \thickapprox \thicksim \trianglelefteq
+\triangleq \trianglerighteq \vDash \varpropto \varsubsetneq \varsubsetneqq
+\varsupsetneq \varsupsetneqq \vartriangle \vartriangleleft \vartriangleright
+\vcentcolon \vdash
+
+# --- Symbols: arrows
+\Darr \Downarrow \Harr \Larr \Leftarrow \Leftrightarrow \Lleftarrow
+\Longleftarrow \Longleftrightarrow \Lsh \Rarr \Rightarrow \Rrightarrow \Rsh
+\Uarr \Uparrow \circlearrowleft \circlearrowright \curvearrowleft
+\curvearrowright \dArr \darr \dashleftarrow \dashrightarrow \downarrow
+\downdownarrows \downharpoonleft \downharpoonright \gets \hArr \harr
+\hookleftarrow \hookrightarrow \lArr \larr \leadsto \leftarrow \leftarrowtail
+\leftharpoondown \leftharpoonup \leftleftarrows \leftrightarrow
+\leftrightarrows \leftrightharpoons \leftrightsquigarrow \longleftarrow
+\longleftrightarrow \longmapsto \longrightarrow \looparrowleft \looparrowright
+\mapsto \nLeftarrow \nLeftrightarrow \nRightarrow \nearrow \nleftarrow
+\nleftrightarrow \nrightarrow \nwarrow \rArr \rarr \restriction \rightarrow
+\rightarrowtail \rightharpoondown \rightharpoonup \rightleftarrows
+\rightleftharpoons \rightrightarrows \rightsquigarrow \searrow \swarrow
+\twoheadleftarrow \twoheadrightarrow \uArr \uarr \updownarrow \upharpoonleft
+\upharpoonright \upuparrows
+
+# --- Symbols: large operators
+\bigcap \bigcup \bigodot \bigoplus \bigotimes \bigsqcup \biguplus \bigvee
+\bigwedge \coprod \iiint \intop \oiiint \oiint \smallint
+
+# --- Symbols: opening and closing
+\lBrace \lang \lbrace \lgroup \llbracket \lmoustache
+\rBrace \rang \rbrace \rgroup \rmoustache \rrbracket
+
+# --- Symbols: punctuation and inner
+\colon
+\ddots \ldots \mathellipsis
+
+# --- Operator names
+\arccos \arcctg \arcsin \arctan \arctg \arg \ch \cosec \cosh \cot \cotg \coth
+\csc \ctg \cth \deg \dim \exp \gcd \hom \inf \ker \lg \liminf \limsup \ln \log
+\max \sec \sh \sinh \sup \tanh \tg \th
+
+# --- Text-mode symbols
+\text{\AA} \text{\AE} \text{\O} \text{\OE} \text{\aa} \text{\ae} \text{\i}
+\text{\j} \text{\lq} \text{\o} \text{\oe} \text{\rq} \text{\ss}
+\text{\textasciicircum} \text{\textasciitilde} \text{\textbackslash}
+\text{\textbar} \text{\textbardbl} \text{\textbraceleft}
+\text{\textbraceright} \text{\textdagger} \text{\textdaggerdbl}
+\text{\textdegree} \text{\textdollar} \text{\textellipsis} \text{\textemdash}
+\text{\textendash} \text{\textgreater} \text{\textless}
+\text{\textquotedblleft} \text{\textquotedblright} \text{\textquoteleft}
+\text{\textquoteright} \text{\textregistered} \text{\textsterling}
+\text{\textunderscore}
+
+# --- unicode-math alphabets
+\symbf{Ab} \symit{Ab} \symup{Ab} \symsf{Ab} \symtt{Ab} \symcal{A} \symscr{A} \symbb{R} \symfrak{g} \symbfit{v}
+\mathup{d} \mathbfup{v} \mathbfsf{T} \mathbfcal{L} \mathbfscr{F} \mathbffrak{g} \mathbbit{d}
+
+# --- siunitx setup and products
+\sisetup{per-mode=symbol} \qty{9.81}{\meter\per\second\squared} \qtyproduct{2 x 3}{\metre}
+\complexnum{1+2i} \numproduct{2 x 3 x 4} \qty{5}{\text{apples}} \num[round-mode=places,round-precision=2]{3.14159}
+
+# --- Small matrices, derivatives, intervals
+\begin{psmallmatrix} a & b \\ c & d \end{psmallmatrix} \begin{bsmallmatrix} 1 & 0 \end{bsmallmatrix}
+\odv{f}{x} \quad \odv[order=2]{y}{t} \quad \pdv{f}{x,y} \quad \interval{a}{b} \quad \interval[open left]{0}{1}
+
+# --- Wide accents and harpoons
+\widering{AB} \widebar{xy} \widetriangle{ABC} \overrightharp{AB} \overleftharp{xy}
+
+# --- Chemistry
+\ce{K_a = \frac{[H+][A-]}{[HA]}} \quad \pu{123 kJ mol-1} \quad \ce{^{14}_{6}C -> ^{14}_{7}N + ^0_-1e}
+
+# --- Colours
+\color{NavyBlue} N \textcolor{BrickRed}{R} \textcolor{red!30!blue}{m} \definecolor{brand}{HTML}{1E90FF} \textcolor{brand}{b}
+
+# --- MathJax commands
+\bbox[yellow]{x} \unicode{x263A} \require{cancel} \cancel{y}
+
+# --- KaTeX's own names
+\reflectbox{R} \mathreflectbox{x^2} \quad \blue{x} + \redD{y} \quad A \sube B \sub C \quad a \bull b \quad a\tmspace+{3mu}{.1667em}b \quad \varvdots
+
+# --- Typed symbols and scripts in other alphabets
+a⋅b · c \quad x ⟂ y \quad \frac{দূরত্ব}{সময়} \quad √2 + ∛x \quad \left〈 x \right〉 \quad ✔ ✗
+x ⭢ y \quad a ⬈ b ⮐ c \quad ⮌ ⭮ ⮔ \quad \text{next ⮕ ⮞}
+
+# --- Commutative diagrams and proof trees
+\begin{tikzcd} A \arrow[r, "f"] \arrow[d, "g"'] & B \arrow[d, "h"] \\ C \arrow[r, "k"'] & D \end{tikzcd}
+\begin{prooftree} \AxiomC{$A$} \AxiomC{$A \to B$} \RightLabel{MP} \BinaryInfC{$B$} \end{prooftree}
+
+# --- TeX and LaTeX kernel
+\begin{aligned}[t]a&=b\\*[2pt]c&=d\end{aligned} \quad \begin{array}[b]{cc}a&b\end{array}
+\ensuremath{x}+\protect\alpha \quad \LaTeXe \quad \BibTeX
+\newenvironment{two}[2][d]{(#1,#2:}{)}\begin{two}{x}y\end{two}
+\NewDocumentCommand\f{s o m}{\IfBooleanTF{#1}{S}{N}\IfValueT{#2}{#2}#3}\f*[a]{b}
+\setlength{\arraycolsep}{2pt}\begin{array}{cc}a&b\end{array} \quad \setlength\fboxsep{1pt}\fbox{a}
+\raisebox{-0.5\height}{x} \makebox[2em][r]{x} \framebox[3em]{y}
+\setcounter{equation}{3}\begin{equation}x\end{equation}
+\newcolumntype{C}{c}\begin{array}{CC}a&b\end{array}
+\matrix{a&b\cr c&d}\pmatrix{a\cr b}\cases{a&b\cr} \quad \bordermatrix{&a&b\cr x&1&2\cr y&3&4}
+\eqalignno{a&=b&(1)\cr} \quad \displaylines{a\cr b}
+\hbox to 3em{a\hss b} \vbox{\hbox{a}\hbox{b}}\vtop{\hbox{c}} \vrule height1em depth0pt width1pt
+\ifnum1<2 a\else b\fi \quad \newcount\n \n=3 \advance\n by 2 \the\n \quad \the\numexpr 1+2\relax \quad \csname alpha\endcsname
+\mathchar"0141\mathchar'26 \quad \left\delimiter"426830A x\right\delimiter"526930B
+\text{\th ?` !`} \quad x^2' \quad \left\[x\right\]
+\begin{minipage}[t]{3cm}a b\end{minipage} \quad \oalign{a\cr b}\ooalign{O\cr /}
+\begin{array}{c}a\\\noalign{\hrule}b\\\noalign{\vskip 3pt}c\end{array}
+\thinmuskip=1mu a\,b \quad \begin{center}a\\b\end{center} \quad \text{\boldmath$x$}

@@ -1,0 +1,10 @@
+{
+  "$comment": "Formulas the company website's val_latex page shows with their speech. Rendered by val_latex_flutter/tool/screenshots/generate_test.dart (group `site:`) and read aloud by val_latex/tool/site/data.dart, so the picture and the words come from the same LaTeX.",
+  "formulas": [
+    { "id": "quadratic", "label": "Quadratic formula", "tex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}" },
+    { "id": "pythagoras", "label": "Pythagoras", "tex": "a^2 + b^2 = c^2" },
+    { "id": "integral", "label": "An integral", "tex": "\\int_0^1 x^2 \\, dx = \\frac{1}{3}" },
+    { "id": "basel", "label": "A series", "tex": "\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}" },
+    { "id": "euler", "label": "Euler's identity", "tex": "e^{i\\pi} + 1 = 0" }
+  ]
+}

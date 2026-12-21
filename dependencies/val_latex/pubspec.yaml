@@ -1,0 +1,28 @@
+name: val_latex
+description: >-
+  LaTeX math typesetting in pure Dart: a TeX parser, macros, TeX layout
+  with line breaking and right-to-left math, OpenType math fonts, and
+  speech output.
+version: 1.0.0
+homepage: https://useval.ai/docs/val-latex/
+documentation: https://useval.ai/docs/val-latex/
+issue_tracker: https://github.com/useval/val_latex/issues
+
+environment:
+  sdk: ^3.9.0
+
+resolution: workspace
+
+dependencies:
+  characters: ^1.4.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
+
+topics:
+  - katex
+  - latex
+  - math
+  - tex
+  - llm

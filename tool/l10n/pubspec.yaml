@@ -1,0 +1,10 @@
+name: kelivo_l10n_tools
+description: Contextual ARB translation and Flutter ICU validation for Kelivo.
+publish_to: none
+
+environment:
+  sdk: ^3.12.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_tools: any
