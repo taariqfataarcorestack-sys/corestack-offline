@@ -1,6 +1,13 @@
+## Kelivo application
+
+This application is derived from Kelivo, an open-source LLM client. The source
+project is available at https://github.com/Chevey339/kelivo. This application
+is distributed under the GNU Affero General Public License version 3; see
+[`LICENSE`](LICENSE) for the license text and terms.
+
 ## Off Grid model feature
 
-The local model discovery, download, and chat feature in this Kelivo copy is
+The local model discovery, download, and chat feature in Corestack Offline is
 adapted from Off Grid (OGAM).
 
 Copyright (c) 2026 Mohammed Ali Chherawalla

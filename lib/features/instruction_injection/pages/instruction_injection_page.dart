@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -112,7 +111,7 @@ class _InstructionInjectionPageState extends State<InstructionInjectionPage> {
       files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: _textExtensions,
-      ) ?? [];
+      );
     } catch (_) {
       return;
     }

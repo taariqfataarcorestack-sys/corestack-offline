@@ -541,14 +541,14 @@ class FileBrowserState extends State<FileBrowser> {
 
   Future<void> _importFiles() async {
     if (!_canMutateFiles) return;
-    List<PlatformFile>? result;
+    late final List<PlatformFile> result;
     try {
       result = await FilePicker.pickFiles();
     } catch (e) {
       await _handleError(e);
       return;
     }
-    if (result == null || !mounted) return;
+    if (!mounted) return;
     try {
       for (final file in result) {
         final path = file.path;

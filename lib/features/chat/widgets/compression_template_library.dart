@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -202,7 +201,7 @@ class _CompressionTemplateLibraryState
         type: FileType.custom,
         allowedExtensions: ['json'],
       );
-      if (files == null) return;
+      if (files.isEmpty) return;
       final file = files.single;
       if (file.lengthSync() != null && file.lengthSync()! > 1024 * 1024) {
         throw const FormatException('File exceeds 1 MB');

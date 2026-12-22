@@ -42,21 +42,14 @@ Future<void> showCreationReferenceSources(
 }) async {
   final l10n = AppLocalizations.of(context)!;
   Future<void> chooseFiles() async {
-    final files = await FilePicker.pickFiles(
-      type: FileType.image,
-    );
-    if (!context.mounted || files == null) return;
-    onSelected([
-      for (final file in files)
-        ?file.path,
-    ]);
+    final files = await FilePicker.pickFiles(type: FileType.image);
+    if (!context.mounted) return;
+    onSelected([for (final file in files) ?file.path]);
   }
 
   Future<void> choosePhotos() async {
     final files = limit == 1
-        ? [
-            ?await ImagePicker().pickImage(source: ImageSource.gallery),
-          ]
+        ? [?await ImagePicker().pickImage(source: ImageSource.gallery)]
         : await ImagePicker().pickMultiImage();
     if (context.mounted && files.isNotEmpty) {
       onSelected(files.map((file) => file.path).toList());

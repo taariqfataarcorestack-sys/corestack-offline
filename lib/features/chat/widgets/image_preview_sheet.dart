@@ -163,7 +163,6 @@ class _ImagePreviewDesktopDialogState
           ? p.extension(widget.file.path)
           : '.png';
       final defaultName = 'kelivo-${DateTime.now().millisecondsSinceEpoch}$ext';
-      final allowed = [ext.replaceFirst('.', '').toLowerCase()];
       final savedUri = await (FilePicker.supportsSaveFileFromStream
           ? FilePicker.saveFileFromStream(
               fileName: defaultName,

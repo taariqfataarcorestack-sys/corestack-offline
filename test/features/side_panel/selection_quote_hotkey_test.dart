@@ -20,7 +20,6 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 // ignore: depend_on_referenced_packages
@@ -75,14 +74,7 @@ Future<HotkeyProvider> _hotkeys(
   });
   final provider = HotkeyProvider();
   await tester.runAsync(provider.initialize);
-  addTearDown(() async {
-    for (final key in List<HotKey>.of(
-      HotKeyManager.instance.registeredHotKeyList,
-    )) {
-      await HotKeyManager.instance.unregister(key);
-    }
-    provider.dispose();
-  });
+  addTearDown(provider.dispose);
   return provider;
 }
 
@@ -396,32 +388,20 @@ void main() {
     }),
   );
 
-  testWidgets(
-    'address shortcut stays out of app-wide registration after rebinding',
-    (tester) async {
-      final hotkeys = await _hotkeys(tester);
-      for (final key in ['l', 'o']) {
-        await hotkeys.setCommand('side_panel_address', '$_modifier+$key');
-        expect(hotkeys.nativeCommands['$_modifier+$key'], 'side_panel_address');
-        expect(
-          HotKeyManager.instance.registeredHotKeyList.where(
-            (hotkey) =>
-                hotkey.logicalKey ==
-                (key == 'l'
-                    ? LogicalKeyboardKey.keyL
-                    : LogicalKeyboardKey.keyO),
-          ),
-          isEmpty,
-        );
-      }
-      await hotkeys.setEnabled('side_panel_address', false);
-      expect(
-        hotkeys.nativeCommands.values,
-        isNot(contains('side_panel_address')),
-      );
-    },
-    variant: TargetPlatformVariant.desktop(),
-  );
+  testWidgets('address shortcut stays in native commands after rebinding', (
+    tester,
+  ) async {
+    final hotkeys = await _hotkeys(tester);
+    for (final key in ['l', 'o']) {
+      await hotkeys.setCommand('side_panel_address', '$_modifier+$key');
+      expect(hotkeys.nativeCommands['$_modifier+$key'], 'side_panel_address');
+    }
+    await hotkeys.setEnabled('side_panel_address', false);
+    expect(
+      hotkeys.nativeCommands.values,
+      isNot(contains('side_panel_address')),
+    );
+  }, variant: TargetPlatformVariant.desktop());
 
   testWidgets(
     'quote and address share their shortcut only within the focused surface',

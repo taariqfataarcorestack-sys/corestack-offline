@@ -52,13 +52,6 @@ class _DesktopWorldBookPaneState extends State<DesktopWorldBookPane> {
     return cleaned.length > 80 ? cleaned.substring(0, 80) : cleaned;
   }
 
-  String _baseName(String path) {
-    final normalized = path.replaceAll('\\', '/');
-    final parts = normalized.split('/');
-    if (parts.isEmpty) return path;
-    return parts.last.isEmpty ? path : parts.last;
-  }
-
   Future<String?> _readPickedFileAsString(PlatformFile file) async {
     try {
       final bytes = await file.readAsBytes();
@@ -101,7 +94,7 @@ class _DesktopWorldBookPaneState extends State<DesktopWorldBookPane> {
       return;
     }
 
-    if (result == null || result.isEmpty) return;
+    if (result.isEmpty) return;
     final file = result.first;
     final content = await _readPickedFileAsString(file);
     if (!mounted) return;
@@ -174,7 +167,9 @@ class _DesktopWorldBookPaneState extends State<DesktopWorldBookPane> {
       if (!mounted) return;
       showAppSnackBar(
         context,
-        message: l10n.messageExportSheetExportedAs(savedUri.pathSegments.lastOrNull ?? exportName),
+        message: l10n.messageExportSheetExportedAs(
+          savedUri.pathSegments.lastOrNull ?? exportName,
+        ),
         type: NotificationType.success,
       );
     } catch (e) {

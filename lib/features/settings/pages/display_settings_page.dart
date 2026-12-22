@@ -409,7 +409,7 @@ class _DisplaySettingsPageState extends State<DisplaySettingsPage> {
         type: FileType.custom,
         allowedExtensions: const ['ttf', 'otf'],
       );
-      final path = res?.firstOrNull?.path;
+      final path = res.firstOrNull?.path;
       if (path == null) return;
       if (!context.mounted) return;
       if (target == _FontTarget.app) {

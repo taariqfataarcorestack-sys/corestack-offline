@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 
@@ -8,7 +7,7 @@ Future<String?> pickMimoReferenceAudioDataUri() async {
     type: FileType.custom,
     allowedExtensions: const <String>['mp3', 'wav'],
   );
-  if (result == null || result.isEmpty) return null;
+  if (result.isEmpty) return null;
 
   final file = result.single;
   final bytes = await file.readAsBytes();

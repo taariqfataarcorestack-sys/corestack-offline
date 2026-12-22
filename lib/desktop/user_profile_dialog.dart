@@ -260,7 +260,7 @@ class _UserProfileDialogBodyState extends State<_UserProfileDialogBody> {
                   'heif',
                 ],
               );
-              final f = res?.firstOrNull;
+              final f = res.firstOrNull;
               final path = f?.path;
               if (path != null && path.isNotEmpty) {
                 await up.setAvatarFilePath(path);

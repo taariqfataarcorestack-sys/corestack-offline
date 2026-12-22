@@ -86,7 +86,7 @@ Future<void> importSkillFromFile(BuildContext context) async {
     type: FileType.custom,
     allowedExtensions: const ['md', 'zip'],
   );
-  final path = result?.firstOrNull?.path;
+  final path = result.firstOrNull?.path;
   if (path == null || !context.mounted) return;
   try {
     await context.read<SkillsService>().importFromFile(path);

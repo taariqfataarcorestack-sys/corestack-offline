@@ -41,7 +41,7 @@ class _SidePanelFilePreviewState extends State<SidePanelFilePreview> {
 
   Future<void> _relocate() async {
     final result = await FilePicker.pickFiles();
-    final path = result?.firstOrNull?.path;
+    final path = result.firstOrNull?.path;
     if (path != null && mounted) {
       widget.controller.relocatePreview(widget.tab.id, path);
     }

@@ -1369,7 +1369,7 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
         type: FileType.custom,
         allowedExtensions: const ['json'],
       );
-      if (result == null || result.isEmpty) return null;
+      if (result.isEmpty) return null;
       final file = result.single;
       final path = file.path;
       if (path == null) return null;

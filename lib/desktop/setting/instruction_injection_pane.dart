@@ -284,7 +284,7 @@ class _DesktopInstructionInjectionPaneState
       return;
     }
     if (!mounted) return;
-    if (result == null || result.isEmpty) return;
+    if (result.isEmpty) return;
 
     final l10n = AppLocalizations.of(context)!;
     final List<InstructionInjection> imports = [];
