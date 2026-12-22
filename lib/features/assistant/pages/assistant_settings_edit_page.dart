@@ -1,6 +1,5 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/services/api/chat_api_service.dart';
-import '../../../core/services/notification_service.dart';
 import '../../../core/services/subagent/delegation.dart';
 import '../../../core/models/usage_event.dart';
 import '../../chat/widgets/context_number_setting.dart';
@@ -2667,7 +2666,7 @@ class _DesktopAssistantBasicPaneState
                   'heif',
                 ],
               );
-              final f = res?.firstOrNull;
+              final f = res.firstOrNull;
               final path = f?.path;
               if (path != null && path.isNotEmpty) {
                 await assistantProvider.updateAssistant(

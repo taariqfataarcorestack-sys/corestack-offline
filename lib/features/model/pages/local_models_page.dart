@@ -241,7 +241,7 @@ class _LocalModelsPageState extends State<LocalModelsPage> {
               sourcePath: path,
               displayName: file.name,
             )
-          : path!;
+          : path;
       if (!mounted) return;
       final model = DownloadedLocalModel(
         localPath: localPath,
@@ -402,9 +402,7 @@ class _LocalModelsPageState extends State<LocalModelsPage> {
             : _l10n.localModelsPageModelExceedsMemory;
         return ListTile(
           title: Text(file.path),
-          subtitle: Text(
-            [file.sizeLabel, ?fitLabel].join(' · '),
-          ),
+          subtitle: Text([file.sizeLabel, ?fitLabel].join(' · ')),
           onTap: () => Navigator.pop(context, file),
         );
       },

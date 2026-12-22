@@ -241,7 +241,7 @@ class _AddProviderDialogBodyState extends State<_AddProviderDialogBody>
         type: FileType.custom,
         allowedExtensions: const ['json'],
       );
-      if (result == null || result.isEmpty) return;
+      if (result.isEmpty) return;
       final f = result.single.path;
       if (f == null) return;
       final text = await File(f).readAsString();

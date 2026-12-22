@@ -515,7 +515,10 @@ class _PlatformInput extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             onPressed: () async {
-              if ((await FilePicker.pickFiles(type: FileType.image))?.firstOrNull?.path case final chosen?) {
+              if ((await FilePicker.pickFiles(
+                    type: FileType.image,
+                  )).firstOrNull?.path
+                  case final chosen?) {
                 state.setPlatformImage(topicId, model.key, field.key, chosen);
               }
             },

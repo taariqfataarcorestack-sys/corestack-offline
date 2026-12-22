@@ -201,7 +201,7 @@ class _EnvironmentDownloadPageState extends State<EnvironmentDownloadPage> {
         type: FileType.custom,
         allowedExtensions: ['tar', 'gz', 'xz', 'tgz', 'txz'],
       );
-      final path = result?.firstOrNull?.path;
+      final path = result.firstOrNull?.path;
       if (mounted && path != null) {
         setState(() {
           _localPath = path;

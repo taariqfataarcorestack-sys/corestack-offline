@@ -365,7 +365,7 @@ class _AddProviderSheetState extends State<_AddProviderSheet>
         type: FileType.custom,
         allowedExtensions: const ['gguf', 'litertlm'],
       );
-      if (result == null || !mounted) return;
+      if (result.isEmpty || !mounted) return;
       final file = result.single;
       final path = file.path;
       if (path == null || path.isEmpty) {
@@ -865,7 +865,7 @@ class _AddProviderSheetState extends State<_AddProviderSheet>
         type: FileType.custom,
         allowedExtensions: const ['json'],
       );
-      if (result == null || result.isEmpty) return;
+      if (result.isEmpty) return;
       final file = result.single;
       final path = file.path;
       if (path == null) return;

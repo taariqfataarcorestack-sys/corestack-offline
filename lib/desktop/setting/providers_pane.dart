@@ -1866,7 +1866,7 @@ class _DesktopProviderDetailPaneState extends State<DesktopProviderDetailPane> {
                         type: FileType.custom,
                         allowedExtensions: ['json'],
                       );
-                      if (res == null || res.isEmpty) return;
+                      if (res.isEmpty) return;
 
                       final file = res.first;
                       // Read bytes from the new API.
@@ -1875,7 +1875,9 @@ class _DesktopProviderDetailPaneState extends State<DesktopProviderDetailPane> {
                         final bytes = await file.readAsBytes();
                         content = utf8.decode(bytes);
                       } catch (_) {}
-                      if (content == null && file.path != null && file.path!.isNotEmpty) {
+                      if (content == null &&
+                          file.path != null &&
+                          file.path!.isNotEmpty) {
                         try {
                           content = await File(file.path!).readAsString();
                         } catch (_) {}
@@ -2852,17 +2854,17 @@ class _DesktopProviderDetailPaneState extends State<DesktopProviderDetailPane> {
                                 case AvatarSource.image:
                                   try {
                                     final file = await FilePicker.pickFile(
-                                          type: FileType.custom,
-                                          allowedExtensions: const [
-                                            'png',
-                                            'jpg',
-                                            'jpeg',
-                                            'gif',
-                                            'webp',
-                                            'heic',
-                                            'heif',
-                                          ],
-                                        );
+                                      type: FileType.custom,
+                                      allowedExtensions: const [
+                                        'png',
+                                        'jpg',
+                                        'jpeg',
+                                        'gif',
+                                        'webp',
+                                        'heic',
+                                        'heif',
+                                      ],
+                                    );
                                     final path = file?.path;
                                     if (path != null && path.isNotEmpty) {
                                       await sp.setProviderAvatarFilePath(

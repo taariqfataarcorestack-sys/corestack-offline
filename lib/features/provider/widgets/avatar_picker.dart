@@ -84,5 +84,5 @@ Future<String?> pickAvatarImageFile() async {
       'ico',
     ],
   );
-  return result?.firstOrNull?.path;
+  return result.firstOrNull?.path;
 }

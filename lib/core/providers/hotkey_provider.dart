@@ -14,34 +14,14 @@ import '../../desktop/hotkeys/hotkey_event_bus.dart';
 
 enum HotKeyModifier { control, meta, alt, shift }
 
-enum _HotKeyScope { system, inapp }
-// ignore: unused_element
-typedef HotKeyScope = _HotKeyScope;
-
 class HotKey {
-  HotKey({
-    required this.key,
-    this.modifiers,
-    _HotKeyScope scope = _HotKeyScope.inapp,
-  });
+  HotKey({required this.key, this.modifiers});
   final LogicalKeyboardKey key;
 
   /// Alias so existing code using `hotkey.logicalKey` keeps working.
   LogicalKeyboardKey get logicalKey => key;
   final List<HotKeyModifier>? modifiers;
 }
-
-class _HotKeyManagerStub {
-  static final instance = _HotKeyManagerStub();
-  Future<void> unregisterAll() async {}
-  Future<void> unregister(HotKey hk) async {}
-  Future<void> register(
-    HotKey hk, {
-    void Function(HotKey)? keyDownHandler,
-  }) async {}
-}
-
-typedef HotKeyManager = _HotKeyManagerStub;
 
 // ---------------------------------------------------------------------------
 
@@ -513,10 +493,7 @@ class HotkeyProvider extends ChangeNotifier {
     return shortcut;
   }
 
-  HotKey? _parseCommandToHotKey(
-    String command, {
-    _HotKeyScope scope = _HotKeyScope.inapp,
-  }) {
+  HotKey? _parseCommandToHotKey(String command) {
     final raw = command.trim().toLowerCase();
     if (raw.isEmpty) return null;
     final parts = raw
@@ -576,37 +553,63 @@ class HotkeyProvider extends ChangeNotifier {
     }
     if (keyboardKey == null) return null;
     if (modifiers.isEmpty && keyboardKey != LogicalKeyboardKey.f6) return null;
-    return HotKey(key: keyboardKey, modifiers: modifiers, scope: scope);
+    return HotKey(key: keyboardKey, modifiers: modifiers);
   }
 
   LogicalKeyboardKey? _letterToLogicalKey(String ch) {
     switch (ch.toLowerCase()) {
-      case 'a': return LogicalKeyboardKey.keyA;
-      case 'b': return LogicalKeyboardKey.keyB;
-      case 'c': return LogicalKeyboardKey.keyC;
-      case 'd': return LogicalKeyboardKey.keyD;
-      case 'e': return LogicalKeyboardKey.keyE;
-      case 'f': return LogicalKeyboardKey.keyF;
-      case 'g': return LogicalKeyboardKey.keyG;
-      case 'h': return LogicalKeyboardKey.keyH;
-      case 'i': return LogicalKeyboardKey.keyI;
-      case 'j': return LogicalKeyboardKey.keyJ;
-      case 'k': return LogicalKeyboardKey.keyK;
-      case 'l': return LogicalKeyboardKey.keyL;
-      case 'm': return LogicalKeyboardKey.keyM;
-      case 'n': return LogicalKeyboardKey.keyN;
-      case 'o': return LogicalKeyboardKey.keyO;
-      case 'p': return LogicalKeyboardKey.keyP;
-      case 'q': return LogicalKeyboardKey.keyQ;
-      case 'r': return LogicalKeyboardKey.keyR;
-      case 's': return LogicalKeyboardKey.keyS;
-      case 't': return LogicalKeyboardKey.keyT;
-      case 'u': return LogicalKeyboardKey.keyU;
-      case 'v': return LogicalKeyboardKey.keyV;
-      case 'w': return LogicalKeyboardKey.keyW;
-      case 'x': return LogicalKeyboardKey.keyX;
-      case 'y': return LogicalKeyboardKey.keyY;
-      case 'z': return LogicalKeyboardKey.keyZ;
+      case 'a':
+        return LogicalKeyboardKey.keyA;
+      case 'b':
+        return LogicalKeyboardKey.keyB;
+      case 'c':
+        return LogicalKeyboardKey.keyC;
+      case 'd':
+        return LogicalKeyboardKey.keyD;
+      case 'e':
+        return LogicalKeyboardKey.keyE;
+      case 'f':
+        return LogicalKeyboardKey.keyF;
+      case 'g':
+        return LogicalKeyboardKey.keyG;
+      case 'h':
+        return LogicalKeyboardKey.keyH;
+      case 'i':
+        return LogicalKeyboardKey.keyI;
+      case 'j':
+        return LogicalKeyboardKey.keyJ;
+      case 'k':
+        return LogicalKeyboardKey.keyK;
+      case 'l':
+        return LogicalKeyboardKey.keyL;
+      case 'm':
+        return LogicalKeyboardKey.keyM;
+      case 'n':
+        return LogicalKeyboardKey.keyN;
+      case 'o':
+        return LogicalKeyboardKey.keyO;
+      case 'p':
+        return LogicalKeyboardKey.keyP;
+      case 'q':
+        return LogicalKeyboardKey.keyQ;
+      case 'r':
+        return LogicalKeyboardKey.keyR;
+      case 's':
+        return LogicalKeyboardKey.keyS;
+      case 't':
+        return LogicalKeyboardKey.keyT;
+      case 'u':
+        return LogicalKeyboardKey.keyU;
+      case 'v':
+        return LogicalKeyboardKey.keyV;
+      case 'w':
+        return LogicalKeyboardKey.keyW;
+      case 'x':
+        return LogicalKeyboardKey.keyX;
+      case 'y':
+        return LogicalKeyboardKey.keyY;
+      case 'z':
+        return LogicalKeyboardKey.keyZ;
     }
     return null;
   }
@@ -617,18 +620,25 @@ class HotkeyProvider extends ChangeNotifier {
     String nice(String p) {
       switch (p) {
         case 'ctrl':
-        case 'control': return 'Ctrl';
+        case 'control':
+          return 'Ctrl';
         case 'cmd':
-        case 'meta': return 'Cmd';
+        case 'meta':
+          return 'Cmd';
         case 'alt':
-        case 'option': return 'Alt';
-        case 'shift': return 'Shift';
+        case 'option':
+          return 'Alt';
+        case 'shift':
+          return 'Shift';
         case ',':
-        case 'comma': return ',';
+        case 'comma':
+          return ',';
         case '[':
-        case 'bracketleft': return '[';
+        case 'bracketleft':
+          return '[';
         case ']':
-        case 'bracketright': return ']';
+        case 'bracketright':
+          return ']';
         default:
           if (p.startsWith('key') && p.length == 4) {
             return p.substring(3).toUpperCase();
@@ -636,6 +646,7 @@ class HotkeyProvider extends ChangeNotifier {
           return p.toUpperCase();
       }
     }
+
     return parts.map(nice).join(' + ');
   }
 }

@@ -266,7 +266,7 @@ class _DesktopSidePanelState extends State<DesktopSidePanel> {
 
   Future<void> _openFile() => _run(() async {
     final result = await FilePicker.pickFiles();
-    final path = result?.firstOrNull?.path;
+    final path = result.firstOrNull?.path;
     if (path != null && mounted) _controller.openPreview(path);
   });
 
